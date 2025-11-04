@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Online Learning Platform</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+
+<nav class="navbar hidden" id="navbar">
+    <div class="nav-container">
+        <div class="logo" onclick="showPage('home')">
+            <span class="logo-icon">🎓</span>
+            <span class="logo-text">LearnHub</span>
+        </div>
+        <div class="nav-links">
+            <button class="nav-link" onclick="showPage('home')">Home</button>
+            <button class="nav-link" onclick="showPage('courses')">Courses</button>
+            <button class="nav-link" onclick="showPage('about')">About</button>
+            <div class="nav-divider"></div>
+            <div class="cart-badge" onclick="showPage('cart')">
+                🛒
+                <span id="cart-count" class="hidden">0</span>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">
+                    <span id="user-initial">U</span>
+                </div>
+                <span id="user-name" class="user-name-text">User</span>
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page">
+        <div class="auth-container">
+            <div class="auth-box">
+                <div class="auth-icon">🎓</div>
+                <h1>Welcome Back</h1>
+                <p>Login to continue your learning journey</p>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="login-email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-primary" id="login-btn">Login</button>
+                </form>
+                <div class="auth-switch">
+                    Don't have an account? <button onclick="showPage('signup')">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signup-page" class="page hidden">
+        <div class="auth-container">
+            <div class="auth-box">
+                <div class="auth-icon">👤</div>
+                <h1>Create Account</h1>
+                <p>Start your learning journey today</p>
+                <form onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="signup-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="signup-email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="signup-password" placeholder="••••••••" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn-primary" id="signup-btn">Sign Up</button>
+                </form>
+                <div class="auth-switch">
+                    Already have an account? <button onclick="showPage('login')">Login</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <!-- Home Page -->
+<div id="home-page" class="page hidden">
+    <!-- Minimal Hero Section -->
+    <div class="minimal-hero">
+        <div class="minimal-hero-content">
+            <span class="minimal-badge">🎓 Welcome to LearnHub</span>
+            <h1 class="minimal-hero-title">
+                Learn Something<br>
+                <span class="gradient-text">New Every Day</span>
+            </h1>
+            <p class="minimal-hero-desc">
+                Explore thousands of courses from world-class instructors.<br>
+                Start your learning journey today.
+            </p>
+            <div class="minimal-hero-buttons">
+                <button class="btn-minimal-primary" onclick="showPage('courses')">
+                    Explore Courses →
+                </button>
+                <button class="btn-minimal-secondary" onclick="showPage('about')">
+                    Learn More
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="minimal-stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">500K+</div>
+                    <div class="stat-label">Active Learners</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1,000+</div>
+                    <div class="stat-label">Expert Courses</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Certificates</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Courses Section -->
+    <div class="container" style="padding: 4rem 1rem;">
+        <div class="section-header">
+            <h2 class="section-title">Featured Courses</h2>
+            <p class="section-subtitle">Handpicked courses to help you grow</p>
+        </div>
+        <div class="minimal-course-grid" id="featured-courses"></div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <button class="btn-minimal-outline" onclick="showPage('courses')">
+                View All Courses →
+            </button>
+        </div>
+    </div>
+
+    <!-- Categories Section -->
+    <div style="background: #f9fafb; padding: 4rem 0;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Popular Categories</h2>
+                <p class="section-subtitle">Find courses in your area of interest</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" onclick="showPage('courses')">
+                    <div class="category-icon">💻</div>
+                    <h3>Web Development</h3>
+                    <p>Learn to build websites</p>
+                </div>
+                <div class="category-card" onclick="showPage('courses')">
+                    <div class="category-icon">🤖</div>
+                    <h3>Data Science</h3>
+                    <p>Master data analysis</p>
+                </div>
+                <div class="category-card" onclick="showPage('courses')">
+                    <div class="category-icon">🎨</div>
+                    <h3>UI/UX Design</h3>
+                    <p>Create beautiful designs</p>
+                </div>
+                <div class="category-card" onclick="showPage('courses')">
+                    <div class="category-icon">☁️</div>
+                    <h3>Cloud Computing</h3>
+                    <p>Build scalable apps</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Choose Us -->
+    <div class="container" style="padding: 4rem 1rem;">
+        <div class="section-header">
+            <h2 class="section-title">Why LearnHub?</h2>
+            <p class="section-subtitle">Everything you need to succeed</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">⭐</div>
+                <h3 class="feature-title">Expert Instructors</h3>
+                <p class="feature-desc">Learn from industry professionals with years of experience</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">Learn at Your Pace</h3>
+                <p class="feature-desc">Study anytime, anywhere with lifetime course access</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🎯</div>
+                <h3 class="feature-title">Career Growth</h3>
+                <p class="feature-desc">Get certified and advance with in-demand skills</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Courses Page -->
+    <div id="courses-page" class="page hidden">
+        <div class="container">
+            <h1 style="font-size: 2.5rem; margin-bottom: 2rem;">All Courses</h1>
+            <div class="loading" id="courses-loading">
+                <div class="spinner"></div>
+            </div>
+            <div class="course-grid" id="all-courses"></div>
+        </div>
+    </div>
+
+    <!-- Cart Page -->
+    <div id="cart-page" class="page hidden">
+        <div class="container">
+            <h1 style="font-size: 2.5rem; margin-bottom: 2rem;">Shopping Cart</h1>
+            <div id="cart-content"></div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+   <div id="about-page" class="page hidden">
+    <!-- Hero Section -->
+    <div class="minimal-hero">
+        <div class="minimal-hero-content">
+            <span class="minimal-badge">🎓 About LearnHub</span>
+            <h1 class="minimal-hero-title">
+                Empowering Learners<br>
+                <span class="gradient-text">Worldwide</span>
+            </h1>
+            <p class="minimal-hero-desc">
+                We're on a mission to democratize education and create<br>
+                a global community of lifelong learners.
+            </p>
+        </div>
+    </div>
+
+    <!-- Mission & Vision Section -->
+    <div class="container" style="padding: 4rem 1rem;">
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">🎯</div>
+                <h3 class="feature-title">Our Mission</h3>
+                <p class="feature-desc">To democratize education by providing world-class learning experiences that empower individuals to achieve their personal and professional goals.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🚀</div>
+                <h3 class="feature-title">Our Vision</h3>
+                <p class="feature-desc">To be the world's leading online learning platform, creating a global community of lifelong learners who continuously grow and thrive.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">💡</div>
+                <h3 class="feature-title">Our Values</h3>
+                <p class="feature-desc">Excellence, innovation, and accessibility guide everything we do. We believe education should be available to everyone, everywhere.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div style="background: #f9fafb; padding: 4rem 0;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Impact</h2>
+                <p class="section-subtitle">Making education accessible worldwide</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">10M+</div>
+                    <div class="stat-label">Active Learners</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5,000+</div>
+                    <div class="stat-label">Expert Instructors</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Courses Available</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">190+</div>
+                    <div class="stat-label">Countries Reached</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Our Story -->
+    <div class="container" style="padding: 4rem 1rem;">
+        <div class="section-header">
+            <h2 class="section-title">Our Story</h2>
+            <p class="section-subtitle">How it all began</p>
+        </div>
+        <div class="about-story">
+            <p>
+                Founded in 2020, LearnHub began with a simple idea: make quality education accessible to everyone, anywhere. What started as a small platform with just 100 courses has grown into a global learning community.
+            </p>
+            <p>
+                Today, we're proud to serve millions of learners across the globe, helping them unlock their potential and achieve their dreams through education. Our journey has just begun, and we're excited about the future of learning.
+            </p>
+        </div>
+    </div>
+
+    <!-- Core Values -->
+    <div style="background: #f9fafb; padding: 4rem 0;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What We Stand For</h2>
+                <p class="section-subtitle">Our core principles</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">⭐</div>
+                    <h3>Excellence</h3>
+                    <p>High-quality content and exceptional learning experiences</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">💡</div>
+                    <h3>Innovation</h3>
+                    <p>Cutting-edge technology and teaching methods</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🌍</div>
+                    <h3>Accessibility</h3>
+                    <p>Breaking down barriers to education worldwide</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🤝</div>
+                    <h3>Community</h3>
+                    <p>A supportive environment where everyone grows together</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="container" style="padding: 4rem 1rem;">
+        <div class="about-cta">
+            <h2>Join Our Learning Community</h2>
+            <p>Start your journey with thousands of courses from expert instructors</p>
+            <button class="btn-minimal-primary" onclick="showPage('courses')">
+                Browse Courses →
+            </button>
+        </div>
+    </div>
+</div>
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon">✅</div>
+            <h2>Payment Successful!</h2>
+            <p>Your courses have been added to your library.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer hidden" id="footer">
+        <div class="footer-grid">
+            <div>
+                <h3>🎓 LearnHub</h3>
+                <p style="color: #9ca3af;">Empowering learners worldwide</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="#" onclick="showPage('home')">Home</a>
+                <a href="#" onclick="showPage('courses')">Courses</a>
+                <a href="#" onclick="showPage('about')">About</a>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p style="color: #9ca3af;">support@learnhub.com</p>
+                <p style="color: #9ca3af;">+1 (555) 123-4567</p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #374151; color: #9ca3af;">
+            <p>&copy; 2025 LearnHub. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
